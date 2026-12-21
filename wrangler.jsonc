@@ -8,7 +8,12 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  // The drewux.com custom domain is added once its DNS is on Cloudflare.
+  // The production domain. Cloudflare creates its DNS record and certificate.
+  // www is redirected to it by a Redirect Rule in the zone, not served here.
+  "routes": [
+    { "pattern": "drewux.com", "custom_domain": true }
+  ],
+  // Kept on for pull request previews; _headers marks workers.dev noindex.
   "workers_dev": true,
   "preview_urls": true
 }
