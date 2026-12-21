@@ -55,9 +55,8 @@ jobs:
           T=lychee-x86_64-unknown-linux-gnu
           curl -fsSL "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/${T}.tar.gz" \
             | tar -xz -C /tmp --strip-components=1 "${T}/lychee"
-          # front-matter/ is a post template with a deliberately empty image path.
           /tmp/lychee --offline --no-progress --index-files index.html \
-            --root-dir "$GITHUB_WORKSPACE/dist" --exclude-path 'dist/front-matter/' 'dist/**/*.html'
+            --root-dir "$GITHUB_WORKSPACE/dist" 'dist/**/*.html'
 
       - uses: actions/upload-artifact@v7
         with:
