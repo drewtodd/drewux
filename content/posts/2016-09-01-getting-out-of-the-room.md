@@ -26,7 +26,7 @@ This is especially true of any user research or usability testing that we do. **
 
 Traditionally, we’ve handled this by running studies on a computer in our dedicated usability lab (nothing fancy, just an empty office with a desk, a PC, a web cam, and a couple of chairs) and recorded the sessions using [Camtasia][2]. We’d then post the resulting video files to a local network drive where everyone could view the session after the fact.
 
-<div class="filler-background"><a href="/img/camtasia-sample.jpg"><img src="/assets/img/camtasia-sample.jpg" class="floatcenter" /></a></div><em class="img-caption">A sample Camtasia session.</em>
+<div class="filler-background"><a href="/assets/img/camtasia-sample.jpg"><img src="/assets/img/camtasia-sample.jpg" class="floatcenter" /></a></div><em class="img-caption">A sample Camtasia session.</em>
 
 While this worked in theory, the grim reality was that teamers — with their busy schedules, objectives and deadlines — would ultimately put off watching the sessions. Videos were always there to watch, so the sense of urgency wasn’t present. Before a person knew it, they’d have five or six 30-plus minute session stacked up waiting for them. It just wasn’t workable; they’d punt and just wait for the summaries to come out, thus missing the immediacy of watching users. 
 
@@ -46,11 +46,11 @@ Secondly, even the most well-meaning Dev, Designer or Stakeholder **found it nea
 
 One of the benefits of working for an AV manufacturer is that I’ve got access to some pretty sweet gear, and our team was able to leverage this to great results. We were able to get some hardware that allows us to stream sessions live to multiple locations. With a fancier camera, a [Blue Yeti mic][4], and a streaming media processor, we can now have the candidate and the moderator in the lab, going through the session activities, while the team watches from a conference room down the hall. For posterity purposes, the box also records the session and drops it on the desired network share (no more laborious converting of Camtasia files to MP4), which allows those who missed the session to catch up, if needed. Neat and tidy.
 
-<div class="filler-background"><a href="/img/streaming-rig1.jpg"><img src="/assets/img/streaming-rig1.jpg" class="floatcenter" /></a></div><em class="img-caption">The whole rig.</em>
+<div class="filler-background"><a href="/assets/img/streaming-rig1.jpg"><img src="/assets/img/streaming-rig1.jpg" class="floatcenter" /></a></div><em class="img-caption">The whole rig.</em>
 
-<div class="filler-background"><a href="/img/streaming-rig2.jpg"><img src="/assets/img/streaming-rig2.jpg" class="floatcenter" /></a></div><em class="img-caption">The specialized hardware includes a streaming media processor and a confidence monitor to verify the remote display's screen.</em>
+<div class="filler-background"><a href="/assets/img/streaming-rig2.jpg"><img src="/assets/img/streaming-rig2.jpg" class="floatcenter" /></a></div><em class="img-caption">The specialized hardware includes a streaming media processor and a confidence monitor to verify the remote display's screen.</em>
 
-<div class="filler-background"><a href="/img/streaming-rig3.jpg"><img src="/assets/img/streaming-rig3.jpg" class="floatcenter" /></a></div><em class="img-caption">The workstation includes a good camera and microphone (the webcam is still there, too).</em>
+<div class="filler-background"><a href="/assets/img/streaming-rig3.jpg"><img src="/assets/img/streaming-rig3.jpg" class="floatcenter" /></a></div><em class="img-caption">The workstation includes a good camera and microphone (the webcam is still there, too).</em>
 
 ### Benefits
 

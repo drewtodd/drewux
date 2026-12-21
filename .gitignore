@@ -1,0 +1,9 @@
+# Hugo output for Cloudflare, and Hugo's cache lock
+/dist/
+.hugo_build.lock
+
+# Cloudflare Wrangler local state and secrets
+/.wrangler/
+.dev.vars*
+
+.DS_Store
