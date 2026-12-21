@@ -1,0 +1,7 @@
+# Never upload these to Cloudflare, even if they end up in static/.
+# Design source files belong in design-assets/.
+.DS_Store
+*.psd
+*.eps
+*.ai
+*.sketch

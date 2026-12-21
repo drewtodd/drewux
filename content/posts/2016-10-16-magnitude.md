@@ -115,6 +115,6 @@ Still, Magnitude is a handy tool to use and in many situations can help you mana
 [1]:	#caveat "Actually, there is."
 [2]:	https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
 [3]:	http://network.projectmanagers.net/profiles/blogs/what-is-a-risk-matrix
-[4]:	/qualitative-data "Reporting Qualitative Data"
+[4]:	/posts/2016-09-24-reporting-qualitative-data/ "Reporting Qualitative Data"
 [5]:	https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
 [6]:	http://nofilmschool.com/2012/08/kirby-ferguson-creativity-everything-is-a-remix-ted-talk

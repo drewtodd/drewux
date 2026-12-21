@@ -1,0 +1,14 @@
+// Static-assets-only Cloudflare Worker: serves the Hugo build in ./dist.
+{
+  "name": "drewux",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    // Not ./public: that folder is still tracked in git with old output.
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // The drewux.com custom domain is added once its DNS is on Cloudflare.
+  "workers_dev": true,
+  "preview_urls": true
+}

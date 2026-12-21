@@ -45,11 +45,11 @@ When it comes time to get feedback from clients and stakeholders, InVision’s t
 
 Can you do more with Axure than InVision? Certainly. Can you do *enough* with InVision to get your point across quickly, conveniently, and effectively? Definitely. InVision wins because it meets the minimum viable product criteria for UI wire framing and prototyping. Until I get to a point where InVision doesn’t meet my needs, I’m pretty much sold on it. You can go see what all the fuss is about by [checking out the wireframes in question][8], first-hand.
 
-[1]:	/omg-cms
-[2]:	know-your-tools
-[3]:	fidelity
+[1]:	/posts/2015-12-01-omg-cms/
+[2]:	/posts/2016-05-22-know-your-tools/
+[3]:	/posts/2016-05-29-fidelity/
 [4]:	http://www.invisionapp.com/ "InVision.app"
 [5]:	http://www.axure.com/ "Axure Software"
 [6]:	https://www.youtube.com/watch?v=VPGcpm3v1sU "It's a jazz reference..."
-[7]:	/fidelity
+[7]:	/posts/2016-05-29-fidelity/
 [8]:	https://invis.io/3Y7ICRIEM "A sample InVision app wireframe collection"

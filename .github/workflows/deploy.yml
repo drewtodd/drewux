@@ -1,0 +1,121 @@
+name: Build, check, deploy to Cloudflare
+
+# push to main  -> build, check, deploy
+# pull request  -> build, check, upload a preview (pr-<number>)
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  HUGO_VERSION: "0.172.4"
+  LYCHEE_VERSION: "0.24.2"
+  PA11Y_CI_VERSION: "5.0.0"
+  WRANGLER_VERSION: "4.176.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Hugo (extended, pinned)
+        run: |
+          curl -fsSLo /tmp/hugo.deb \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i /tmp/hugo.deb
+
+      - name: Build
+        run: |
+          hugo --destination dist
+          cp cloudflare/_headers dist/_headers
+
+      - name: Verify build output
+        run: |
+          for f in index.html 404.html _headers .assetsignore; do
+            test -s "dist/$f" || { echo "::error::dist/$f missing or empty"; exit 1; }
+          done
+          bad=$(find dist -type f \( -iname '*.psd' -o -iname '*.eps' -o -iname '*.ai' -o -iname '*.sketch' -o -size +26214400c \))
+          if [ -n "$bad" ]; then
+            echo "::error::Design source files or files over 25 MiB in the build. Move them to design-assets/."
+            echo "$bad"; exit 1
+          fi
+
+      - name: Check internal links
+        run: |
+          T=lychee-x86_64-unknown-linux-gnu
+          curl -fsSL "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/${T}.tar.gz" \
+            | tar -xz -C /tmp --strip-components=1 "${T}/lychee"
+          # front-matter/ is a post template with a deliberately empty image path.
+          /tmp/lychee --offline --no-progress --index-files index.html \
+            --root-dir "$GITHUB_WORKSPACE/dist" --exclude-path 'dist/front-matter/' 'dist/**/*.html'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true   # .assetsignore
+          retention-days: 7
+
+  accessibility:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - name: Accessibility report (does not block deploys)
+        continue-on-error: true
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: |
+          python3 -m http.server 8080 --directory dist >/dev/null 2>&1 &
+          timeout 30 bash -c 'until curl -sf http://localhost:8080/ >/dev/null; do sleep 0.5; done'
+          npx --yes "pa11y-ci@${PA11Y_CI_VERSION}" --config .pa11yci.js
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: ${{ env.WRANGLER_VERSION }}
+          command: deploy --message "${{ github.sha }}"
+
+  preview:
+    # Pull requests from forks have no access to the Cloudflare secrets.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: ${{ env.WRANGLER_VERSION }}
+          command: versions upload --preview-alias pr-${{ github.event.number }} --message "PR ${{ github.event.number }}"
