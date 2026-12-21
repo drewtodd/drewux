@@ -1,5 +1,6 @@
-# Hugo output for Cloudflare, and Hugo's cache lock
+# Hugo output: dist/ is what gets deployed, public/ is Hugo's local default
 /dist/
+/public/
 .hugo_build.lock
 
 # Cloudflare Wrangler local state and secrets
